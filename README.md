@@ -1,70 +1,84 @@
-# Getting Started with Create React App
+# ResumeRadar
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+ResumeRadar is a React-based chat application designed to assist hiring teams with candidate resume analysis through an AI chatbot interface powered by n8n workflow automation.
 
-## Available Scripts
+## Features
+- Chat with an AI bot about candidate resumes using Gemini 2.5 Flash API
+- Upload candidate PDF resumes for analysis and storage in MongoDB Atlas
+- Resume summarization and candidate evaluation capabilities
+- Follow-up question capabilities for deeper candidate assessment
+- Persistent chat history stored in local storage
+- Session-based resume storage and retrieval for hiring workflows
 
-In the project directory, you can run:
+## Architecture
+- **Frontend**: React application with Tailwind CSS
+- **Backend**: n8n workflow automation platform
+- **Database**: MongoDB Atlas for resume storage
+- **AI Integration**: Gemini 2.5 Flash API for resume analysis and chat responses
+- **File Storage**: PDF resumes stored with session-based organization
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
+### Prerequisites
+- Node.js
+- npm
+- Docker (for n8n backend)
+- MongoDB Atlas account
+- Google Cloud account with Gemini API access
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd resumebot
+   ```
+2. Install frontend dependencies:
+   ```bash
+   npm install
+   ```
+
+### Backend Setup (n8n)
+1. Navigate to the n8n directory:
+   ```bash
+   cd n8n-docker
+   ```
+2. Update the docker-compose.yaml with your MongoDB Atlas connection string and Gemini API key
+3. Start the n8n backend:
+   ```bash
+   docker-compose up
+   ```
+4. Access n8n dashboard at: http://localhost:5678
+
+### Configuration
+- Set up MongoDB Atlas connection in n8n workflows
+- Configure Gemini 2.5 Flash API credentials
+- Ensure proper sessionId handling for resume storage and retrieval
+
+### Running the Application
+To start the frontend application in development mode:
+```bash
+npm start
+```
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Building for Production
+To build the app for production:
+```bash
+npm run build
+```
 
-### `npm test`
+### File Uploads
+Hiring teams can upload candidate resumes in PDF format, which are:
+- Stored in MongoDB Atlas with session-based organization
+- Processed by Gemini 2.5 Flash API for candidate summarization and evaluation
+- Used for context-aware follow-up questions during candidate assessment
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API Endpoints
+- `POST /webhook/get-chat` - Handle chat messages with session context
+- `POST /webhook/upload-pdf` - Process PDF uploads and store in MongoDB
 
-### `npm run build`
+## Contributing
+Contributions are welcome! Please open an issue or submit a pull request.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## License
+This project is licensed under the MIT License.
